@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나에게 맞는 수원 문화재 여행은?</title>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #quiz-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+      color: #333;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #4c8bf5;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #3a6edb;
+    }
+    .result {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #222;
+      margin-top: 20px;
+    }
+    img.result-img {
+      width: 80%;
+      max-width: 300px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+    p {
+      text-align: left;
+      margin-top: 15px;
+      line-height: 1.5;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="quiz-box">
+    <h1>나에게 맞는 수원 문화재 여행은?</h1>
+    <button onclick="startQuiz()">시작하기</button>
+  </div>
+
+  <script>
+    const quizBox = document.getElementById("quiz-box");
+
+   const questions = [ 
+{ 
+question: "새로운 건물 리모델링, 오래된 건물을 어떻게 리모델링하고 싶나요?", 
+options: [ 
+{ text: "최소한의 변경으로 건물의 역사적 분위기를 살린 고전적인 공간으로 만든다.", type: "팔달구" }, 
+{ text: "에너지 효율을 높이는 첨단 설비를 도입하여 스마트한 공간으로 바꾼다.", type: "영통구" }, 
+{ text: "용도를 완전히 바꿔, 독특한 예술/복합 문화 공간으로 탈바꿈시킨다.", type: "장안구" } ] },
+ { question: "주말에 여가 시간을 보내는 이상적인 방법은?", 
+options: [
+ { text: "동네 커뮤니티 센터에서 주민들과 함께 취미 활동(예: 요가, 꽃꽂이)을 한다.", type: "권선구" }, 
+{ text: "대형 쇼핑몰이나 쾌적한 신도시 상업 지구에서 최신 유행을 즐긴다.", type: "영통구" }, 
+{ text: "남문/역전시장 등 활기찬 전통시장을 돌아다니며 맛집 탐방을 한다.", type: "팔달구" } ] }, 
+{ question: "스트레스를 해소하는 당신만의 방법은?", 
+options: [ 
+{ text: "복잡한 생각을 정리하며, 조용한 공원이나 산 주변을 걷는다.", type: "권선구" }, 
+{ text: "새로운 사업 아이템이나 계획을 구상하며 실용적인 돌파구를 찾는다.", type: "장안구" }, 
+{ text: "맛집, 카페 등 개성 있는 구도심 거리를 찾아다니며 활력을 얻는다.", type: "팔달구" } ] }, 
+{ question: "지인과 만날 약속 장소를 고른다면?", 
+options: [ 
+{ text: "접근성이 좋고 모든 편의 시설이 체계적으로 갖춰진 역 주변 대형 복합시설.", type: "영통구" }, 
+{ text: "과거의 분위기를 간직한, 고풍스러운 한옥 분위기의 전통 찻집이나 식당.", type: "팔달구" }, 
+{ text: "창고나 공장을 개조하여 독특한 분위기를 내는 크래프트 비어/카페.", type: "장안구" } ] }, 
+{ question: "새로운 식당을 선택할 때 가장 중요한 기준은?", 
+options: [ 
+{ text: "위생 상태가 철저하고 메뉴가 깔끔하게 정돈된 곳.", type: "영통구" }, 
+{ text: "오랫동안 한 자리를 지키며 지역 주민들의 사랑을 받아온 곳.", type: "팔달구" }, 
+{ text: "주변 경관이 아름답고 자연과 조화로운 곳.", type: "권선구" } ] }, 
+{ question: "당신이 가장 중요하게 생각하는 삶의 가치는?", 
+options: [ 
+{ text: "혁신을 통한 발전과 미래지향적인 성취.", type: "영통구" }, 
+{ text: "지역 사회에 기여하고 이웃과 화목하게 지내는 것.", type: "권선구" }, 
+{ text: "새로운 시도를 통해 기존의 틀을 깨고 변화를 만들어내는 것.", type: "장안구" } ] }, 
+{ question: "새로운 도시로 여행을 갔을 때, 당신의 행동은?", 
+options: [ 
+{ text: "도시 계획과 개발 과정을 분석하며 숨겨진 이야기를 찾는다.", type: "영통구" }, 
+{ text: "길을 걷다가 우연히 발견한 오래된 골목이나 작은 가게에 흥미를 느낀다.", type: "팔달구" }, 
+{ text: "폐허가 된 공간이나 낡은 건축물을 보며 재생 아이디어를 떠올린다.", type: "장안구" } ] }, 
+{ question: "당신이 이웃과 가장 바람직하게 생각하는 관계는?", 
+options: [ 
+{ text: "서로의 영역을 존중하며 꼭 필요할 때만 연락하는 효율적인 관계.", type: "영통구" }, 
+{ text: "어려운 일이 있을 때 서로 돕고 공동체 행사에 함께 참여하는 관계.", type: "권선구" }, 
+{ text: "같은 동네에서 새로운 프로젝트나 협업을 시도할 수 있는 관계.", type: "장안구" } ] }, 
+{ question: "옷장을 정리할 때 당신의 방식은?", 
+options: [ 
+{ text: "계절별로 분류하고 오래된 옷은 버리지 않고 리폼하여 새로운 스타일로 활용한다.", type: "장안구" }, 
+{ text: "옷의 용도와 종류에 따라 완벽하게 분류하고, 미니멀하게 유지한다.", type: "영통구" }, 
+{ text: "옷의 구매 시점과 추억을 중심으로 정리하며, 쉽게 버리지 못한다.", type: "팔달구" } ] }, 
+{ question: "기념사진을 찍을 때 가장 선호하는 포즈나 구도는?", 
+options: [ 
+{ text: "전통 건축물을 배경으로 단정하고 클래식하게 서 있는 모습.", type: "팔달구" }, 
+{ text: "주변 자연 경관이 돋보이도록 풍경과 사람이 조화된 모습.", type: "권선구" }, 
+{ text: "새로운 각도나 독특한 조명을 사용하여 실험적으로 찍은 모습.", type: "장안구" } ] }, 
+{ question: "이동할 때 가장 선호하는 교통수단은?",
+options: [ 
+{ text: "대중교통 시스템이 잘 갖춰져 있어 빠르고 정확한 지하철/버스.", type: "영통구" }, 
+{ text: "자전거나 도보를 이용하며 주변 환경을 자세히 둘러보는 방법.", type: "권선구" }, 
+{ text: "역사가 오래된 길이나 구시가지를 지나는 버스 노선.", type: "팔달구" } ] }, 
+{ question: "새로운 취미에 도전할 때 당신의 태도는?", 
+options: [ 
+{ text: "가장 효율적인 교육 과정을 찾아 전문가의 조언을 듣는다.", type: "영통구" }, 
+{ text: "동네 사람들과 함께 배우며 서로 격려하고 도와준다.", type: "권선구" }, 
+{ text: "새로운 도구나 재료를 이용하여 기존 취미와 결합시켜본다.", type: "장안구" } ] }, 
+{ question: "새로운 경험을 도전할 때 당신의 선택은?", 
+options: [ 
+{ text: "역사 유적 탐방하기.", type: "장안구" }, 
+{ text: "번화가 맛집/카페 체험하기.", type: "팔달구" }, 
+{ text: "자연·공원 체험하기.", type: "권선구" } ] }, 
+{ question: "날씨가 좋아 산책을 하려할 때 당신의 선택은?", 
+options: [ 
+{ text: "골목길 산책하기.", type: "장안구" }, 
+{ text: "번화가, 광장을 즐기기.", type: "팔달구" }, 
+{ text: "공원/호수 산책하기.", type: "권선구" } ] }, 
+{ question: "길을 걸을 때 나는?", 
+options: [ 
+{ text: "주변 오래된 건물, 디테일 관찰하기.", type: "장안구" }, 
+{ text: "사람 구경, 활기찬 분위기 즐기기.", type: "팔달구" }, 
+{ text: "이어폰 끼고 혼자 사색하기.", type: "권선구" }, { text: "새로운 공간 찾아다니기.", type: "영통구" } ] } ];
+
+    let current = 0;
+    const score = { "영통구":0, "권선구":0, "팔달구":0, "장안구":0 };
+
+    function startQuiz(){
+      current = 0;
+      for(let key in score) score[key] = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      if(current >= questions.length){
+        showResult();
+        return;
+      }
+      const q = questions[current];
+      quizBox.innerHTML = `
+        <h1>${q.question}</h1>
+        ${q.options.map(o => `<button onclick="selectOption('${o.type}')">${o.text}</button>`).join('')}
+      `;
+    }
+
+    function selectOption(type){
+      score[type]++;
+      current++;
+      renderQuestion();
+    }
+
+    function showResult(){
+      const top = Object.keys(score).reduce((a,b) => score[a] > score[b] ? a : b);
+      
+      const images = {
+        "팔달구": "paldal.png",
+        "영통구": "yeongtong.png",
+        "권선구": "gwonseon.png",
+        "장안구": "jangan.png"
+      };
+
+      const descs = {
+        "팔달구": `🏯 화성 계승자 유형 — 역사적 가치와 전통을 중시하는 고전적 탐미가<br>
+<span style="color:#000000; font-weight:bold;">추천 활동:</span> 수원 화성행궁 앞에서 전통 의상(한복)을 빌려 입고 친구들과 함께 사진을 찍으며 시간 여행을 즐기기. 저녁에는 방화수류정 주변에서 야경 투어를 하며 전통과 현대가 어우러진 수원의 아름다움을 만끽하기.
+<br>
+<span style="color:#000000; font-weight:bold;">주의할점:</span> 지정된 관람 동선을 지키고, 화성행궁이나 방화수류정 주변의 성곽에 올라가거나 기대지 않도록 주의합니다. 눈으로만 감상하는 자세가 진정한 계승자의 태도입니다.`,
+
+        "영통구": `💡 미래 개척자 유형 — 효율성, 혁신, 실용성을 추구하는 미래지향적 혁신가<br>
+<span style="color:#000000; font-weight:bold;">추천 활동:</span> 수원박물관의 다산 정약용 관련 전시를 관람한 후, 광교 신도시로 이동하여 최신 트렌드의 키덜트/IT 전시를 관람하며 미래 기술과 전통 지식을 연결하기.<br>
+<span style="color:#000000; font-weight:bold;">주의할점:</span> 문화재 관람 시, 플래시를 사용하거나 지정된 구역 외에서 사진을 찍는 행동은 자료의 보존과 관람 질서를 해칠 수 있으니, 효율적인 관람 시스템(안내 표지판)을 철저히 준수해야 합니다.`,
+
+        "권선구": `🌿 정적인 공동체 유형 — 공동체 의식과 조화를 중시하는 온화한 중재자<br>
+<span style="color:#000000; font-weight:bold;">추천 활동:</span> 항미정(서호) 주변의 넓은 뚝방길을 따라 조용히 산책하며 피크닉을 즐기고, 버드내 산제당이나 고색동 도당 주변의 마을을 찾아가 지역 주민들이 주도하는 소규모 향토 행사에 참여하여 따뜻한 공동체 문화를 체험하기. <br>
+<span style="color:#000000; font-weight:bold;">주의할점:</span> 항미정(서호) 주변에서 피크닉을 즐긴 후에는 반드시 모든 쓰레기를 되가져와 자연 경관을 깨끗하게 유지해야 합니다. 또한, 도당과 같은 종교 시설에서는 경건함을 유지하고 소음을 내지 않도록 주의합니다.`,
+
+        "장안구": `🎨 재생 활동가 유형 — 재생과 새로운 가치 창출에 관심 있는 실용적 크리에이터<br>
+<span style="color:#000000; font-weight:bold;">추천 활동:</span> 노송지대에서 수백 년 된 소나무 사이를 걸으며 숲속 산책을 즐기고, 나무들의 역사를 배경으로 가장 고즈넉한 '힐링 인증샷' 남기기. 이후 근처 미륵당이나 수원 광주이씨 월곡댁 등 전통 건축물 앞에서 독특한 배경 사진을 찍으며 시간 여행을 가볍게 경험하기.<br>
+<span style="color:#000000; font-weight:bold;">주의할점:</span> 노송지대의 나무나 지지대비 같은 비석에 기대거나 만지는 행위는 삼가야 합니다. 사진 촬영 시에도 월곡댁처럼 오래된 건축물 내부나 구조를 훼손하지 않도록 주의하고, 항상 '보존이 활용보다 우선'임을 기억해야 합니다.`
+      };
+
+      quizBox.innerHTML = `
+        <h1>당신의 문화유형은 <span class="result">${top}</span> 입니다!</h1>
+        <img src="${images[top]}" class="result-img" alt="${top} 이미지">
+        <p>${descs[top]}</p>
+        <button onclick="startQuiz()">다시하기</button>
+      `;
+    }
+  </script>
+</body>
+</html>
